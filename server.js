@@ -1,5 +1,5 @@
 const express=require('express');const helmet=require('helmet');const crypto=require('crypto');const fs=require('fs');const path=require('path');
-const app=express();const PORT=process.env.PORT||3000;const DATA=path.join(__dirname,'data');const DB=path.join(DATA,'db.json');const SECRET=process.env.SESSION_SECRET;
+const app=express();const PORT=process.env.PORT||3000;const DATA=path.join(__dirname,'data');const DB=path.join(DATA,'db.json');const secretFile=path.join(__dirname,'data','session-secret.txt');const SECRET=process.env.SESSION_SECRET||(fs.existsSync(secretFile)?fs.readFileSync(secretFile,'utf8').trim():'');
 if(!SECRET||SECRET.length<32){console.error('SESSION_SECRET must be set to a random value of at least 32 characters. See README.');process.exit(1)}
 fs.mkdirSync(DATA,{recursive:true});if(!fs.existsSync(DB))fs.writeFileSync(DB,JSON.stringify({users:[],orders:[],sessions:[]}));
 const read=()=>JSON.parse(fs.readFileSync(DB,'utf8'));const write=d=>{fs.writeFileSync(DB+'.tmp',JSON.stringify(d,null,2),{mode:0o600});fs.renameSync(DB+'.tmp',DB)};

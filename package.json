@@ -1,0 +1,9 @@
+{
+  "name": "pixora-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PIXORA design studio with server-side admin and order management",
+  "scripts": {"start": "node server.js", "create-admin": "node create-admin.js"},
+  "dependencies": {"express": "^4.21.2", "helmet": "^8.0.0"},
+  "engines": {"node": ">=20"}
+}
